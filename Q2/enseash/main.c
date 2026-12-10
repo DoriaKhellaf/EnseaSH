@@ -6,6 +6,7 @@
 #include <stdlib.h> // for exit
 #include <sys/wait.h>
 
+#define BUFSIZE 100
 
 int main(){
 
@@ -22,7 +23,7 @@ int main(){
         int prompt_length = strnlen(prompt, sizeof(prompt));
         write(STDOUT_FILENO, prompt, prompt_length);
     
-        char order[100];
+        char order[BUFSIZE];
         int order_size = sizeof(order);
         read(STDIN_FILENO, order, order_size); // entrée standard, texte écrit, taille en mémoire
         order[strcspn(order, "\n")] = '\0'; // pour qu'il sache que quand on fais entré, le e texte est fini
