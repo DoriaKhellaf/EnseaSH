@@ -12,6 +12,7 @@ int main(){
 
     pid_t pid ;
     int status;
+    
 
     char message[] = "Bienvenue dans le Shell ENSEA. \nPour quitter, tapez 'exit'.\n";
     int message_length = strnlen(message, sizeof(message)); // texte, taille max autorisée
@@ -28,6 +29,13 @@ int main(){
         read(STDIN_FILENO, order, order_size); // entrée standard, texte écrit, taille en mémoire
         order[strcspn(order, "\n")] = '\0'; // pour qu'il sache que quand on fais entré, le e texte est fini
 
+        if(strncmp(order, "exit", BUFSIZE)== 0){
+                char exit_prompt[] = "Bye Bye\n";
+                int exit_prompt_length = strnlen(exit_prompt, sizeof(exit_prompt));
+                write(STDOUT_FILENO, exit_prompt, exit_prompt_length);
+                exit(EXIT_SUCCESS);
+            }
+
         pid = fork();
 
         if (pid != 0){
@@ -38,7 +46,6 @@ int main(){
             execlp(order, order, (char*)NULL); // nom du programme à exécuter, argv[0], indique la fin de la liste
             exit(-1);
         }
-    
     }
 
 }
