@@ -4,11 +4,11 @@
 int main(){
 
     char message[] = "Bienvenue dans le Shell ENSEA. \nPour quitter, tapez 'exit'.\n";
-    int message_length = strlen(message);
+    int message_length = strnlen(message, sizeof(message));
     write(STDOUT_FILENO, message, message_length); // sortie standard, texte afficher, longueur
 
 
     char prompt[] = "enseash % \n";
-    int prompt_length = strlen(prompt);
+    int prompt_length = strnlen(prompt, sizeof(prompt));
     write(STDOUT_FILENO, prompt, prompt_length);
 }
