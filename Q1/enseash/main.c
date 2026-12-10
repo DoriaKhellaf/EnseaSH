@@ -4,7 +4,7 @@
 int main(){
 
     char message[] = "Bienvenue dans le Shell ENSEA. \nPour quitter, tapez 'exit'.\n";
-    int message_length = strnlen(message, sizeof(message));
+    int message_length = strnlen(message, sizeof(message)); // texte, taille max autorisée
     write(STDOUT_FILENO, message, message_length); // sortie standard, texte afficher, longueur
 
 
