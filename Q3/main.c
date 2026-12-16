@@ -4,7 +4,7 @@
 # include <unistd.h> // for fork
 #include <stdio.h> // for perror
 #include <stdlib.h> // for exit
-#include <sys/wait.h>
+#include <sys/wait.h> // for wait and macros WXXX
 
 #define BUFSIZE 100
 
@@ -26,15 +26,15 @@ int main(){
     
         char order[BUFSIZE];
         int order_size = sizeof(order);
-        read(STDIN_FILENO, order, order_size); // entrée standard, texte écrit, taille en mémoire
+        int n = read(STDIN_FILENO, order, order_size); // entrée standard, texte écrit, taille en mémoire
         order[strcspn(order, "\n")] = '\0'; // pour qu'il sache que quand on fais entré, le e texte est fini
 
-        if(strncmp(order, "exit", BUFSIZE)== 0){
+        if(strncmp(order, "exit", BUFSIZE)== 0  || n==0){
                 char exit_prompt[] = "Bye Bye\n";
                 int exit_prompt_length = strnlen(exit_prompt, sizeof(exit_prompt));
                 write(STDOUT_FILENO, exit_prompt, exit_prompt_length);
                 exit(EXIT_SUCCESS);
-            }
+        }
 
         pid = fork();
 
