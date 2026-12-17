@@ -46,6 +46,20 @@ int main(){
                 write(STDOUT_FILENO, exit_prompt, exit_prompt_length);
                 exit(EXIT_SUCCESS);
         }
+        char *argv[BUFSIZE];
+
+        argv[0]=order;  //le 1er mot commence au début de la ligne
+        int nb_argv = 1;
+
+        for(int i = 0; order[i] != '\0'; i++){
+            if(order[i] == ' '){
+                order[i] = '\0';                //l'espace termine le mot
+                argv[nb_argv] = &order[i+1];  //et le mot suivant commence juste après
+                nb_argv++;
+            }
+        }
+        argv[nb_argv] = NULL; 
+
 
         pid = fork();
 
@@ -55,18 +69,10 @@ int main(){
         }
 
         else{
-            for (int i = 0; i < order_size; i++){
-                if(order[i] == ' '){
-                    order[i] = '\0';
-                    execlp(order, order, (char*)NULL); // nom du programme à exécuter, argv[0], indique la fin de la liste
-              
-                }
-                
-                    
-                exit(-1);
-            }
+            execvp(argv[0], argv);
+            exit(-1);
         }
-        
+
         char prompt[] = "% ";
         int prompt_length = strnlen(prompt, sizeof(prompt));
 
