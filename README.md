@@ -34,3 +34,37 @@ Dans ces deux cas, on sort de la boucle et on affiche le message
 "Bye bye..." à l'aide de write().
 
 ![Résultat Q3](images/Q3.png)
+
+## Question 4
+
+Pour afficher comment s'est terminée la commande précédente, on récupère
+l'information dans la variable status, dont l'adresse est passée à wait(). Cet entier contient plusieurs informations, on le décode donc avec les macros de syswait.h : si WIFEXITED(status) est vrai, le fils s'est terminé normalement et,WEXITSTATUS(status) donne son code de sortie. Si WIFSIGNALED(status) est vrai, le fils a été tué par un signal et WTERMSIG(status) donne le numéro du signal.
+
+La fonction write() n'affiche que du texte, on ne peut donc pas lui passer directement un entier. On construit d'abord une chaîne de caractères avec snprintf(), qui écrit dans un tableau en mémoire et non à l'écran, par exemple "enseash [exit:0]". On affiche ensuite cette chaîne avec write(), suivie de la fin du prompt.
+Au tout premier tour, aucune commande n'a encore été lancée et le prompt reste donc le prompt simple.
+
+
+![Résultat Q4](images/Q4-1.png)
+
+Pour tester l'affichage d'un signal, on lance une commande qui ne se termine pas toute seule (cat) puis on la tue avec kill -9 depuis un second terminal. Le prompt affiche alors [sign:9].
+
+![Résultat Q4 avec signal (SIGKILL)](images/Q4-2.png)
+
+
+## Question 5
+
+Pour mesurer le temps d'exécution, on utilise clock_gettime() qui remplit une structure timespec contenant les éléments tv_sec (les secondes) et tv_nsec (les nanosecondes) qu'on choisira par la suite. On relève le temps une première fois juste avant le fork(), puis une seconde fois juste après le wait(), quand le fils est terminé.
+
+La durée est la différence entre les deux mesures. On convertit les nanosecondes en millisecondes (division par 1000000). Si on ne regardait que les secondes, toutes les commandes rapides afficheraient 0 ms. On a utilisé une horloge standard CLOCK_REALTIME.
+
+
+![Résultat Q5](images/Q5.png)
+
+
+## Question 6
+
+ On veut découper order en plusieurs arguments pour pouvoir exécuter des commandes avec des arguments. On va donc créer un tableau de chaînes de caractères args qui contiendra les différents arguments. On va ensuite parcourir order et chaque fois qu'on rencontre un espace, on va remplacer cet espace par un caractère nul '\0' pour marquer la fin d'un argument. On va également garder une trace du nombre d'arguments trouvés dans nb_args. Enfin, on va ajouter un pointeur NULL à la fin du tableau args pour indiquer la fin de la liste d'arguments.
+ 
+ ![Résultat Q6](images/Q6-1.png)
+![Résultat Q6 avec ls -l](images/Q6-2.png)
+![Résultat Q6 avec ls -l -a](images/Q6-3.png)
