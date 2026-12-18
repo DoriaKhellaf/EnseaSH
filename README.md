@@ -68,3 +68,21 @@ La durée est la différence entre les deux mesures. On convertit les nanosecond
  ![Résultat Q6](images/Q6-1.png)
 ![Résultat Q6 avec ls -l](images/Q6-2.png)
 ![Résultat Q6 avec ls -l -a](images/Q6-3.png)
+
+
+## Question 7
+
+On ajoute la gestion des redirections d'entrée et de sortie à notre shell. Por cela, on parcourt le tableau argv pour détecter les opérateurs > et <.
+
+'>' va rediriger la sortie standard vers un fichier. On utilise open() pour ouvrir ou créer le fichier, puis dup2() pour rediriger la sortie standard vers celui-ci.
+
+'<' va rediriger l'entrée standard depuis un fichier. On utilise également open() et dup2() pour que la commande lise directement le contenu du fichier.
+
+Après avoir effectué la redirection, l'opérateur et le nom du fichier sont retirés des arguments transmis à execvp().
+
+![Résultat Q7](Images/Q7_2.png)
+![Résultat Q7, fichier créé](Images/Q7.png)
+
+Quand on écrit 'ls > filelist.txt', la commande ls est écrite dans le fichier filelist.txt plutôt que dans le terminal.
+
+Ensuite, avec 'wc -l < filelist.txt' on vérifie que la commande wc lit le contenu du fichier et compte le nombre de lignes. Le résultat obtenu est 3, ce qui correspond aux trois lignes présentes dans le fichier.
