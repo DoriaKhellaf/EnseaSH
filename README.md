@@ -80,8 +80,8 @@ On ajoute la gestion des redirections d'entrée et de sortie à notre shell. Por
 
 Après avoir effectué la redirection, l'opérateur et le nom du fichier sont retirés des arguments transmis à execvp().
 
-![Résultat Q7](Images/Q7_2.png)
-![Résultat Q7, fichier créé](Images/Q7.png)
+![Résultat Q7](images/Q7_2.png)
+![Résultat Q7, fichier créé](images/Q7.png)
 
 Quand on écrit 'ls > filelist.txt', la commande ls est écrite dans le fichier filelist.txt plutôt que dans le terminal.
 
