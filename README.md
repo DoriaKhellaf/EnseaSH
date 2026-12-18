@@ -86,3 +86,10 @@ Après avoir effectué la redirection, l'opérateur et le nom du fichier sont re
 Quand on écrit 'ls > filelist.txt', la commande ls est écrite dans le fichier filelist.txt plutôt que dans le terminal.
 
 Ensuite, avec 'wc -l < filelist.txt' on vérifie que la commande wc lit le contenu du fichier et compte le nombre de lignes. Le résultat obtenu est 3, ce qui correspond aux trois lignes présentes dans le fichier.
+
+
+## Conclusion
+
+À travers ce TP, nous avons réalisé progressivement un micro-shell fonctionnel en langage C. En partant d'un simple affichage de message d'accueil et de prompt, nous avons ajouté la lecture et l'exécution de commandes Linux, puis la gestion de la fermeture du shell avec exit ou Ctrl+D.
+
+Nous avons ensuite enrichi notre programme pour afficher le code de retour ou le signal ayant interrompu la dernière commande, ainsi que son temps d'exécution. Enfin, nous avons ajouté la possibilité d'exécuter des commandes avec plusieurs arguments et de gérer les redirections d'entrée et de sortie à l'aide de < et >.
